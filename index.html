@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perangkat Ajar Guru - Kurikulum Merdeka</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --amber: #b45309;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.9; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { opacity: 0.92; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-glass:hover { background: rgba(255,255,255,0.26); }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
+    .nav-tab.active { background: var(--primary); color: #fff; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(30,64,175,0.14);
+    }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .chips-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip-pill, .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip-pill:hover, .chip:hover { background: #e2e8f0; }
+    .chip-pill.active-dpl { background: #1e40af; color: #fff; border-color: #1e40af; }
+    .chip-pill.sintaks-chip { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+    .chip-wrap { display: inline-flex; align-items: center; gap: 2px; }
+    .chip-edit-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 2px 4px;
+    }
+    .inline-edit-box {
+      display: none;
+      gap: 6px;
+      margin-top: 6px;
+      align-items: center;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .text-center { text-align: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+
+    .tp-checkbox-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .tp-cb-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tp-cb-label input { width: auto; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 9999;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .modal h3 { margin-bottom: 10px; color: var(--primary); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .sub-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .sub-box h4 { font-size: 0.9rem; margin-bottom: 8px; color: #1e3a8a; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>📚 Perangkat Ajar Guru — Kurikulum Merdeka</h1>
+      <p>Terintegrasi: CP → Analisis TP → ATP → Prota → Promes → Pembelajaran Mendalam → Asesmen → Remidi & Pengayaan</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-glass" id="btnOpenExport">🖨️ Unduh / Cetak</button>
+      <button type="button" class="btn btn-glass" id="btnBackup">💾 Backup JSON</button>
+      <label class="btn btn-glass" style="cursor:pointer;">
+        📂 Import JSON
+        <input type="file" id="inputRestore" accept=".json" style="display:none;" />
+      </label>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="nav-tabs" id="navTabs">
+      <button type="button" class="nav-tab active" data-tab="sec-cp">1. CP</button>
+      <button type="button" class="nav-tab" data-tab="sec-analisis">2. Analisis CP → TP</button>
+      <button type="button" class="nav-tab" data-tab="sec-atp">3. ATP</button>
+      <button type="button" class="nav-tab" data-tab="sec-prota">4. Prota</button>
+      <button type="button" class="nav-tab" data-tab="sec-promes">5. Promes</button>
+      <button type="button" class="nav-tab" data-tab="sec-rpp">6. Perencanaan Pembelajaran</button>
+      <button type="button" class="nav-tab" data-tab="sec-asesmen">7. Instrumen Asesmen</button>
+      <button type="button" class="nav-tab" data-tab="sec-nilai">8. Hasil Asesmen</button>
+      <button type="button" class="nav-tab" data-tab="sec-remidi">9. Remidi & Pengayaan</button>
+      <button type="button" class="nav-tab" data-tab="sec-hasil-remidi">10. Hasil Remidi & Pengayaan</button>
+      <button type="button" class="nav-tab" data-tab="sec-referensi">11. Referensi</button>
+    </nav>
+
+    <!-- 1. CP -->
+    <section id="sec-cp" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">1. Capaian Pembelajaran (CP)</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="cp_kode">Kode CP</label>
+            <input id="cp_kode" placeholder="Misal: CP-1" />
+          </div>
+          <div class="form-group">
+            <label for="cp_elemen">Elemen</label>
+            <input id="cp_elemen" placeholder="Misal: Bilangan / Menyimak" />
+          </div>
+          <div class="form-group">
+            <label for="cp_fase">Fase</label>
+            <select id="cp_fase">
+              <option value="Fase A">Fase A (Kelas 1–2)</option>
+              <option value="Fase B">Fase B (Kelas 3–4)</option>
+              <option value="Fase C" selected>Fase C (Kelas 5–6)</option>
+              <option value="Fase D">Fase D (Kelas 7–9)</option>
+              <option value="Fase E">Fase E (Kelas 10)</option>
+              <option value="Fase F">Fase F (Kelas 11–12)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="cp_deskripsi">Deskripsi CP</label>
+          <textarea id="cp_deskripsi" placeholder="Tuliskan deskripsi lengkap Capaian Pembelajaran..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveCP">+ Tambah CP</button>
+          <button type="button" class="btn btn-outline" id="btnCancelCP" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode CP</th><th>Elemen</th><th>Fase</th><th>Deskripsi CP</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cp"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ANALISIS CP -> TP -->
+    <section id="sec-analisis" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">2. Analisis CP → Tujuan Pembelajaran (TP)</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="an_cp_kode">Pilih Kode CP</label>
+            <select id="an_cp_kode"></select>
+          </div>
+          <div class="form-group">
+            <label for="an_dpl">Dimensi Profil Lulusan (DPL) — otomatis tersimpan per CP</label>
+            <input id="an_dpl" placeholder="Klik chips DPL di bawah atau ketik manual" />
+            <div class="chips-box" id="chips-dpl"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="form-group">
+            <label for="an_materi">Materi Esensial</label>
+            <input id="an_materi" placeholder="Pilih dari saran di bawah atau ketik manual" />
+            <div class="chips-box" id="chips-materi"></div>
+            <div class="inline-edit-box" id="materiEditBox">
+              <input id="materiEditInput" placeholder="Ubah materi esensial..." />
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveMateriEdit">Simpan</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnCancelMateriEdit">Batal</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="an_tp_kode">Kode TP</label>
+            <input id="an_tp_kode" placeholder="Misal: TP-1.1" />
+            <div class="chips-box" id="chips-kodetp"></div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+          <label for="an_tp_rumusan">Rumusan TP (tanpa mencantumkan DPL)</label>
+          <textarea id="an_tp_rumusan" placeholder="Rumusan tujuan pembelajaran akan terisi otomatis saat memilih Kode TP..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="btnGenTP">✨ Buat Rumusan TP Otomatis</button>
+          <button type="button" class="btn btn-primary" id="btnSaveAnalisis">+ Tambah Analisis & TP</button>
+          <button type="button" class="btn btn-outline" id="btnCancelAnalisis" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode CP</th><th>Materi Esensial</th><th>Kode TP</th><th>Rumusan TP</th><th>Dimensi Profil Lulusan</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-analisis"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ATP -->
+    <section id="sec-atp" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">3. Alur Tujuan Pembelajaran (ATP)</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="atp_tp_select">Pilih Kode TP (Otomatis dari Analisis)</label>
+            <select id="atp_tp_select"></select>
+          </div>
+          <div class="form-group">
+            <label for="atp_tp_kode">Kode TP</label>
+            <input id="atp_tp_kode" placeholder="TP-1.1" />
+          </div>
+          <div class="form-group">
+            <label for="atp_urutan">Urutan</label>
+            <input id="atp_urutan" type="number" min="1" value="1" />
+          </div>
+          <div class="form-group">
+            <label for="atp_semester">Semester</label>
+            <select id="atp_semester">
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="atp_jp">Alokasi Waktu (JP)</label>
+            <input id="atp_jp" type="number" min="1" value="4" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="atp_rumusan">Rumusan TP</label>
+          <textarea id="atp_rumusan" placeholder="Otomatis terisi saat memilih Kode TP..."></textarea>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="atp_indikator">Topik / Kata Kunci & Indikator</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnAutoIndikator">✨ Otomatis</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnEditAtpIndikator">✏️ Ubah</button>
+          </div>
+          <textarea id="atp_indikator" placeholder="Otomatis terisi berdasarkan materi & rumusan TP..."></textarea>
+          <div class="inline-edit-box" id="atpIndikatorEditBox">
+            <input id="atpIndikatorEditInput" placeholder="Edit cepat Topik / Indikator..." />
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveAtpIndikatorEdit">Simpan</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCancelAtpIndikatorEdit">Batal</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveATP">+ Tambah ke ATP</button>
+          <button type="button" class="btn btn-outline" id="btnCancelATP" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center">Urutan</th><th>Kode TP</th><th>Rumusan TP</th><th>Topik / Indikator</th><th>Semester</th><th class="text-center">JP</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-atp"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROTA -->
+    <section id="sec-prota" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">4. Program Tahunan (Prota)</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="prota_tp_select">Pilih Kode TP (Sinkron Otomatis)</label>
+            <select id="prota_tp_select"></select>
+          </div>
+          <div class="form-group">
+            <label for="prota_smt">Semester</label>
+            <select id="prota_smt">
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prota_unit">Unit / Kode TP</label>
+            <input id="prota_unit" placeholder="Misal: Unit 1 / TP-1.1" />
+          </div>
+          <div class="form-group">
+            <label for="prota_jp">Alokasi Waktu (JP)</label>
+            <input id="prota_jp" type="number" min="1" value="4" />
+          </div>
+          <div class="form-group">
+            <label for="prota_ket">Keterangan</label>
+            <input id="prota_ket" placeholder="Misal: Tatap muka & diskusi" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="prota_materi">Tujuan Pembelajaran / Materi Pokok</label>
+          <textarea id="prota_materi" placeholder="Otomatis terisi saat memilih Kode TP..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveProta">+ Tambah Program Tahunan</button>
+          <button type="button" class="btn btn-outline" id="btnCancelProta" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semester</th><th>Unit / Kode TP</th><th>Tujuan Pembelajaran / Materi</th><th class="text-center">JP</th><th>Keterangan</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-prota"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROMES -->
+    <section id="sec-promes" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">5. Program Semester (Promes)</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="promes_tp_select">Pilih Kode TP (Sinkron Otomatis)</label>
+            <select id="promes_tp_select"></select>
+          </div>
+          <div class="form-group">
+            <label for="promes_smt">Semester</label>
+            <select id="promes_smt">
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="promes_bulan">Bulan</label>
+            <input id="promes_bulan" placeholder="Misal: Juli / Agustus" />
+          </div>
+          <div class="form-group">
+            <label for="promes_minggu">Minggu Ke-</label>
+            <input id="promes_minggu" placeholder="Misal: Minggu 1–2" />
+          </div>
+          <div class="form-group">
+            <label for="promes_jp">Alokasi (JP)</label>
+            <input id="promes_jp" type="number" min="1" value="4" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="promes_materi">Tujuan Pembelajaran / Materi</label>
+          <textarea id="promes_materi" placeholder="Otomatis terisi saat memilih Kode TP..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSavePromes">+ Tambah Program Semester</button>
+          <button type="button" class="btn btn-outline" id="btnCancelPromes" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semester</th><th>Bulan</th><th>Minggu</th><th>TP / Materi</th><th class="text-center">JP</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-promes"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERENCANAAN PEMBELAJARAN MENDALAM -->
+    <section id="sec-rpp" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">6. Perencanaan Pembelajaran Mendalam (Deep Learning)</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnAutoSintaksRpp">✨ Isi Otomatis Sesuai Sintaks Pedagogis</button>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Kode TP (Bisa lebih dari 1)</label>
+          <div class="tp-checkbox-list" id="rpp-tp-checkboxes"></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnApplyRppTp">🔄 Sinkronkan TP Terpilih</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="form-group">
+            <label for="rpp_judul">Judul / Topik Pembelajaran</label>
+            <input id="rpp_judul" placeholder="Judul modul / topik pertemuan" />
+          </div>
+          <div class="form-group">
+            <label for="rpp_pertemuan">Alokasi Pertemuan / Waktu</label>
+            <input id="rpp_pertemuan" placeholder="Misal: 2 Pertemuan (4 x 35 menit)" />
+          </div>
+          <div class="form-group">
+            <label for="rpp_tp_kode">Kode TP Terpilih</label>
+            <input id="rpp_tp_kode" placeholder="TP-1.1, TP-1.2" />
+          </div>
+          <div class="form-group">
+            <label for="rpp_dpl">Dimensi Profil Lulusan (DPL)</label>
+            <input id="rpp_dpl" placeholder="Otomatis tersinkron dari TP terpilih" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+          <label for="rpp_lintas">Lintas Disiplin Ilmu</label>
+          <input id="rpp_lintas" placeholder="Misal: Bahasa Indonesia, IPS, Seni Budaya" />
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="rpp_tujuan">Tujuan Pembelajaran</label>
+          <textarea id="rpp_tujuan" placeholder="Otomatis terisi saat memilih Kode TP..."></textarea>
+        </div>
+
+        <div class="sub-box">
+          <h4>Desain Pembelajaran Mendalam</h4>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="rpp_pedagogis">Praktik Pedagogis</label>
+              <input id="rpp_pedagogis" placeholder="Pilih model/strategi di bawah..." />
+              <div class="chips-box" id="chips-rpp-pedagogis"></div>
+              <div class="inline-edit-box" id="manual-box-pedagogis">
+                <input id="manual-input-pedagogis" placeholder="Tambah praktik pedagogis manual..." />
+                <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="pedagogis">Tambah</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rpp_kemitraan">Kemitraan Pembelajaran</label>
+              <input id="rpp_kemitraan" placeholder="Pilih kemitraan di bawah..." />
+              <div class="chips-box" id="chips-rpp-kemitraan"></div>
+              <div class="inline-edit-box" id="manual-box-kemitraan">
+                <input id="manual-input-kemitraan" placeholder="Tambah kemitraan manual..." />
+                <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="kemitraan">Tambah</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rpp_lingkungan">Lingkungan Pembelajaran</label>
+              <input id="rpp_lingkungan" placeholder="Pilih lingkungan di bawah..." />
+              <div class="chips-box" id="chips-rpp-lingkungan"></div>
+              <div class="inline-edit-box" id="manual-box-lingkungan">
+                <input id="manual-input-lingkungan" placeholder="Tambah lingkungan manual..." />
+                <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="lingkungan">Tambah</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rpp_digital">Pemanfaatan Digital</label>
+              <input id="rpp_digital" placeholder="Pilih pemanfaatan digital di bawah..." />
+              <div class="chips-box" id="chips-rpp-digital"></div>
+              <div class="inline-edit-box" id="manual-box-digital">
+                <input id="manual-input-digital" placeholder="Tambah digital manual..." />
+                <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="digital">Tambah</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <h4>Pengalaman Belajar (Bermakna, Berkesadaran, Menggembirakan)</h4>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="rpp_memahami">1. Memahami</label>
+            <textarea id="rpp_memahami" placeholder="Uraian kegiatan memahami..."></textarea>
+            <div class="chips-box" id="chips-rpp-memahami"></div>
+            <div class="inline-edit-box" id="manual-box-memahami">
+              <input id="manual-input-memahami" placeholder="Tambah kegiatan memahami manual..." />
+              <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="memahami">Tambah</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="rpp_mengaplikasi">2. Mengaplikasi</label>
+            <textarea id="rpp_mengaplikasi" placeholder="Uraian kegiatan mengaplikasi..."></textarea>
+            <div class="chips-box" id="chips-rpp-mengaplikasi"></div>
+            <div class="inline-edit-box" id="manual-box-mengaplikasi">
+              <input id="manual-input-mengaplikasi" placeholder="Tambah kegiatan mengaplikasi manual..." />
+              <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="mengaplikasi">Tambah</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="rpp_merefleksi">3. Merefleksi</label>
+            <textarea id="rpp_merefleksi" placeholder="Uraian kegiatan merefleksi..."></textarea>
+            <div class="chips-box" id="chips-rpp-merefleksi"></div>
+            <div class="inline-edit-box" id="manual-box-merefleksi">
+              <input id="manual-input-merefleksi" placeholder="Tambah kegiatan merefleksi manual..." />
+              <button type="button" class="btn btn-primary btn-sm" data-rpp-manual-save="merefleksi">Tambah</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+          <label for="rpp_asesmen">Asesmen Pembelajaran (Awal / Formatif / Sumatif)</label>
+          <textarea id="rpp_asesmen" placeholder="Uraikan asesmen awal, formatif, dan sumatif..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveRPP">+ Simpan Perencanaan Pembelajaran</button>
+          <button type="button" class="btn btn-outline" id="btnCancelRPP" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Judul / Topik</th><th>Kode TP</th><th>Pertemuan & DPL</th><th>Praktik Pedagogis</th><th>Tujuan Pembelajaran</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-rpp"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INSTRUMEN ASESMEN -->
+    <section id="sec-asesmen" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">7. Instrumen Asesmen</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="as_jenis">Jenis Asesmen</label>
+            <select id="as_jenis">
+              <option value="Diagnostik">Diagnostik</option>
+              <option value="Formatif" selected>Formatif</option>
+              <option value="Sumatif Lingkup Materi">Sumatif Lingkup Materi</option>
+              <option value="Sumatif Akhir Semester">Sumatif Akhir Semester</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="as_tp_select">Pilih Kode TP (Referensi)</label>
+            <select id="as_tp_select"></select>
+          </div>
+          <div class="form-group">
+            <label for="as_tp">Kode TP</label>
+            <input id="as_tp" placeholder="TP-1.1" />
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="form-group">
+            <label for="as_bentuk">Teknik / Bentuk Asesmen</label>
+            <input id="as_bentuk" placeholder="Misal: Tes tertulis, observasi, unjuk kerja..." />
+            <div class="chips-box" id="chips-as-bentuk"></div>
+            <div class="inline-edit-box" id="manual-box-as-bentuk">
+              <input id="manual-input-as-bentuk" placeholder="Tambah teknik manual..." />
+              <button type="button" class="btn btn-primary btn-sm" data-as-manual-save="bentuk">Tambah</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="as_skor">Skor Maksimal</label>
+            <input id="as_skor" type="number" min="1" value="100" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="as_soal">Indikator / Butir Soal / Tugas</label>
+          <textarea id="as_soal" placeholder="Tuliskan butir soal atau tugas..."></textarea>
+          <div class="chips-box" id="chips-as-soal"></div>
+          <div class="inline-edit-box" id="manual-box-as-soal">
+            <input id="manual-input-as-soal" placeholder="Tambah indikator/soal manual..." />
+            <button type="button" class="btn btn-primary btn-sm" data-as-manual-save="soal">Tambah</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="as_rubrik">Kunci Jawaban / Rubrik Penilaian</label>
+          <textarea id="as_rubrik" placeholder="Tuliskan kunci jawaban atau rubrik penilaian..."></textarea>
+          <div class="chips-box" id="chips-as-rubrik"></div>
+          <div class="inline-edit-box" id="manual-box-as-rubrik">
+            <input id="manual-input-as-rubrik" placeholder="Tambah rubrik manual..." />
+            <button type="button" class="btn btn-primary btn-sm" data-as-manual-save="rubrik">Tambah</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveAsesmen">+ Tambah Instrumen Asesmen</button>
+          <button type="button" class="btn btn-outline" id="btnCancelAsesmen" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis</th><th>Teknik/Bentuk</th><th>Kode TP</th><th>Indikator / Soal</th><th>Rubrik / Kunci</th><th class="text-center">Skor</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-asesmen"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PENGOLAHAN HASIL ASESMEN -->
+    <section id="sec-nilai" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">8. Pengolahan Hasil Asesmen</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="nl_nis">NIS / No. Absen</label>
+            <input id="nl_nis" placeholder="Misal: 001" />
+          </div>
+          <div class="form-group">
+            <label for="nl_nama">Nama Murid</label>
+            <input id="nl_nama" placeholder="Nama lengkap murid" />
+          </div>
+          <div class="form-group">
+            <label for="nl_kktp">KKTP</label>
+            <input id="nl_kktp" type="number" min="0" max="100" value="75" />
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="form-group">
+            <label for="nl_formatif_level">Tingkat Pemahaman (Formatif — Non-Angka)</label>
+            <select id="nl_formatif_level">
+              <option value="Sangat Paham / Mahir: Murid mampu menjelaskan dan menerapkan konsep secara mandiri serta membantu teman.">Sangat Paham / Mahir</option>
+              <option value="Paham: Murid memahami konsep utama dengan baik dan dapat menyelesaikan tugas secara mandiri." selected>Paham</option>
+              <option value="Mulai Paham / Cukup: Murid memahami sebagian konsep namun masih memerlukan sedikit arahan.">Mulai Paham / Cukup</option>
+              <option value="Perlu Bimbingan: Murid masih kesulitan memahami konsep dasar dan memerlukan pendampingan intensif.">Perlu Bimbingan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nl_sumatif">Nilai Sumatif Lingkup Materi</label>
+            <input id="nl_sumatif" type="number" min="0" max="100" value="80" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="nl_formatif">Deskripsi Capaian Formatif (dapat diedit manual)</label>
+          <textarea id="nl_formatif">Paham: Murid memahami konsep utama dengan baik dan dapat menyelesaikan tugas secara mandiri.</textarea>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="nl_catatan">Catatan Tindak Lanjut (otomatis: Pengayaan / Remidi)</label>
+          <input id="nl_catatan" value="Pengayaan" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveNilai">+ Simpan Nilai Siswa</button>
+          <button type="button" class="btn btn-outline" id="btnCancelNilai" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th><th>Nama Murid</th><th>Deskripsi Formatif</th><th class="text-center">Sumatif LM</th><th class="text-center">Predikat & Status</th><th>Tindak Lanjut</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-nilai"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PROGRAM REMIDI & PENGAYAAN -->
+    <section id="sec-remidi" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">9. Program Remidi dan Pengayaan</span>
+          <button type="button" class="btn btn-success btn-sm" id="btnSyncRemidi">🔄 Sinkronkan dari Hasil Asesmen</button>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="rm_nis">NIS</label>
+            <input id="rm_nis" placeholder="001" />
+          </div>
+          <div class="form-group">
+            <label for="rm_nama">Nama Murid</label>
+            <input id="rm_nama" placeholder="Nama lengkap murid" />
+          </div>
+          <div class="form-group">
+            <label for="rm_nilai">Nilai Sumatif</label>
+            <input id="rm_nilai" type="number" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="rm_jenis">Program</label>
+            <select id="rm_jenis">
+              <option value="Pengayaan">Pengayaan</option>
+              <option value="Remidi">Remidi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rm_waktu">Waktu Pelaksanaan</label>
+            <input id="rm_waktu" placeholder="Misal: Minggu ke-4" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="rm_kegiatan">Bentuk Kegiatan Remidi / Pengayaan</label>
+          <textarea id="rm_kegiatan" placeholder="Uraikan kegiatan pengayaan atau remidi..."></textarea>
+          <div class="chips-box" id="chips-rm-kegiatan"></div>
+          <div class="inline-edit-box" id="manual-box-rm-kegiatan">
+            <input id="manual-input-rm-kegiatan" placeholder="Tambah bentuk kegiatan manual..." />
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveManualRmKegiatan">Tambah</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveRemidi">+ Simpan Program</button>
+          <button type="button" class="btn btn-outline" id="btnCancelRemidi" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th><th>Nama Murid</th><th class="text-center">Nilai</th><th class="text-center">Program</th><th>Bentuk Kegiatan</th><th>Waktu</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-remidi"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. HASIL PELAKSANAAN REMIDI & PENGAYAAN -->
+    <section id="sec-hasil-remidi" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">10. Hasil Pelaksanaan Remidi dan Pengayaan</span>
+          <button type="button" class="btn btn-success btn-sm" id="btnSyncHasilRemidi">🔄 Sinkronkan dari Program Remidi & Pengayaan</button>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="hr_nis">NIS</label>
+            <input id="hr_nis" placeholder="001" />
+          </div>
+          <div class="form-group">
+            <label for="hr_nama">Nama Murid</label>
+            <input id="hr_nama" placeholder="Nama lengkap murid" />
+          </div>
+          <div class="form-group">
+            <label for="hr_jenis">Program</label>
+            <select id="hr_jenis">
+              <option value="Pengayaan">Pengayaan</option>
+              <option value="Remidi">Remidi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hr_tanggal">Tanggal Pelaksanaan</label>
+            <input id="hr_tanggal" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="hr_nilai_awal">Nilai Awal</label>
+            <input id="hr_nilai_awal" type="number" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="hr_nilai_akhir">Nilai Hasil / Setelah Pelaksanaan</label>
+            <input id="hr_nilai_akhir" type="number" min="0" max="100" />
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="form-group">
+            <label for="hr_kegiatan">Bentuk Kegiatan yang Dilaksanakan</label>
+            <textarea id="hr_kegiatan" placeholder="Uraikan kegiatan yang telah dilaksanakan..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="hr_status">Status / Capaian Akhir</label>
+            <select id="hr_status">
+              <option value="Tuntas">Tuntas</option>
+              <option value="Tuntas Optimal (Pengayaan)">Tuntas Optimal (Pengayaan)</option>
+              <option value="Perlu Tindak Lanjut Lagi">Perlu Tindak Lanjut Lagi</option>
+            </select>
+            <label for="hr_catatan" style="margin-top:8px;">Catatan / Keterangan</label>
+            <input id="hr_catatan" placeholder="Misal: Sudah memahami konsep dengan baik" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveHasilRemidi">+ Simpan Hasil Pelaksanaan</button>
+          <button type="button" class="btn btn-outline" id="btnCancelHasilRemidi" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th><th>Nama Murid</th><th class="text-center">Program</th><th>Tanggal</th><th class="text-center">Nilai Awal</th><th class="text-center">Nilai Hasil</th><th class="text-center">Status</th><th>Catatan</th><th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-hasil-remidi"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. REFERENSI PENDIDIKAN & REGULASI -->
+    <section id="sec-referensi" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">11. Referensi Pendidikan & Regulasi</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label for="ref_judul">Judul / Nama Regulasi atau Situs</label>
+            <input id="ref_judul" placeholder="Misal: Panduan Pembelajaran & Asesmen" />
+          </div>
+          <div class="form-group">
+            <label for="ref_kategori">Kategori</label>
+            <select id="ref_kategori">
+              <option value="Regulasi">Regulasi</option>
+              <option value="Panduan Kurikulum">Panduan Kurikulum</option>
+              <option value="Portal Resmi">Portal Resmi</option>
+              <option value="Media / Bahan Ajar">Media / Bahan Ajar</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ref_url">Tautan (URL)</label>
+            <input id="ref_url" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="ref_keterangan">Keterangan Singkat</label>
+          <textarea id="ref_keterangan" placeholder="Ringkasan isi atau fungsi tautan referensi..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveReferensi">+ Tambah Referensi</button>
+          <button type="button" class="btn btn-outline" id="btnCancelReferensi" style="display:none;">Batal Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Judul / Nama</th>
+                <th>Kategori</th>
+                <th>Tautan (Link)</th>
+                <th>Keterangan</th>
+                <th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-referensi"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Export -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal">
+      <h3>🖨️ Unduh / Cetak Perangkat Ajar</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">
+        Pilih perangkat ajar yang ingin diunduh atau dicetak. Uraian <b>Pengalaman Belajar</b> otomatis diformat per kalimat agar nyaman dibaca.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportSelectAll">Pilih Semua</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportClearAll">Hapus Pilihan</button>
+      </div>
+      <div id="exportCheckList" class="grid grid-2" style="gap:8px; max-height:260px; overflow-y:auto; padding:10px; border:1px solid var(--border); border-radius:8px; background:#f8fafc; margin-bottom:12px;">
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="cp" checked /><span>1. CP</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="analisis" checked /><span>2. Analisis CP → TP</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="atp" checked /><span>3. ATP</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="prota" checked /><span>4. Prota</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="promes" checked /><span>5. Promes</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="rpp" checked /><span>6. Perencanaan Pembelajaran</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="asesmen" checked /><span>7. Instrumen Asesmen</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="nilai" checked /><span>8. Hasil Asesmen</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="remidi" checked /><span>9. Remidi & Pengayaan</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="hasil_remidi" checked /><span>10. Hasil Remidi & Pengayaan</span></label>
+        <label class="tp-cb-label"><input type="checkbox" class="export-cb" value="referensi" checked /><span>11. Referensi</span></label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="btnPrintPDF">🖨️ Cetak / PDF</button>
+        <button type="button" class="btn btn-success" id="btnExportDOC">📄 Unduh .DOC</button>
+        <button type="button" class="btn btn-outline" id="btnExportHTML">🌐 Unduh .HTML</button>
+        <button type="button" class="btn btn-outline" id="btnCloseExport">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'perangkat_ajar_kurmer_v3';
+
+      const DPL_LIST = [
+        'Keimanan dan Ketakwaan terhadap Tuhan YME',
+        'Kewargaan',
+        'Penalaran Kritis',
+        'Kreativitas',
+        'Kolaborasi',
+        'Kemandirian',
+        'Kesehatan',
+        'Komunikasi'
+      ];
+
+      const RPP_DESAIN_OPTIONS = {
+        pedagogis: [
+          'Problem Based Learning (PBL)',
+          'Project Based Learning (PjBL)',
+          'Inquiry Learning',
+          'Discovery Learning',
+          'Cooperative Learning',
+          'Flipped Classroom',
+          'Pembelajaran Berdiferensiasi',
+          'Contextual Teaching & Learning (CTL)'
+        ],
+        kemitraan: [
+          'Kolaborasi teman sebaya',
+          'Orang tua / wali murid',
+          'Narasumber / praktisi ahli',
+          'Komunitas sekolah / OSIS',
+          'Dunia usaha / industri (DUDI)'
+        ],
+        lingkungan: [
+          'Ruang kelas kolaboratif',
+          'Laboratorium / ruang praktik',
+          'Luar ruangan / lingkungan sekolah',
+          'Perpustakaan',
+          'Ruang virtual / LMS'
+        ],
+        digital: [
+          'Video animasi pembelajaran',
+          'Quizizz / Kahoot',
+          'Google Classroom / LMS',
+          'Canva / Slide interaktif',
+          'GeoGebra / PhET Simulation'
+        ]
+      };
+
+      const SINTAKS_MAP = {
+        'Problem Based Learning (PBL)': {
+          memahami: [
+            'Guru menyajikan masalah kontekstual yang relevan dengan kehidupan murid. Murid mengamati dan mengidentifikasi informasi penting dari masalah tersebut.',
+            'Murid bersama kelompok merumuskan pertanyaan pemantik untuk memahami akar permasalahan.'
+          ],
+          mengaplikasi: [
+            'Murid mencari informasi dari berbagai sumber dan berdiskusi untuk merancang solusi.',
+            'Murid mempresentasikan hasil pemecahan masalah dan saling memberi tanggapan.'
+          ],
+          merefleksi: [
+            'Murid mengevaluasi proses pemecahan masalah yang telah dilakukan.',
+            'Murid menyimpulkan konsep utama dan menuliskan refleksi singkat.'
+          ]
+        },
+        'Project Based Learning (PjBL)': {
+          memahami: [
+            'Guru mengajukan pertanyaan mendasar sebagai pemicu proyek. Murid memahami tujuan dan manfaat proyek.',
+            'Murid bersama guru menyusun perencanaan dan jadwal penyelesaian proyek.'
+          ],
+          mengaplikasi: [
+            'Murid melaksanakan pengerjaan proyek secara kolaboratif sesuai pembagian tugas.',
+            'Murid menguji dan mempresentasikan produk hasil proyek di depan kelas.'
+          ],
+          merefleksi: [
+            'Murid merefleksikan pengalaman selama pengerjaan proyek dan tantangan yang dihadapi.',
+            'Guru memberikan umpan balik konstruktif terhadap hasil proyek.'
+          ]
+        },
+        'Inquiry Learning': {
+          memahami: [
+            'Murid mengamati fenomena dan merumuskan masalah atau hipotesis awal.',
+            'Murid menyusun rencana pengamatan atau penelusuran informasi.'
+          ],
+          mengaplikasi: [
+            'Murid mengumpulkan data dan menguji hipotesis melalui diskusi atau percobaan.',
+            'Murid menganalisis temuan dan menyajikan kesimpulan sementara.'
+          ],
+          merefleksi: [
+            'Murid mengevaluasi keakuratan kesimpulan yang diperoleh.',
+            'Murid menyampaikan hal baru yang dipelajari dan pertanyaan lanjutan.'
+          ]
+        },
+        'Discovery Learning': {
+          memahami: [
+            'Guru memberikan stimulasi berupa gambar, teks, atau pertanyaan pemantik. Murid mengidentifikasi masalah.',
+            'Murid mengamati contoh-contoh untuk menemukan pola konsep.'
+          ],
+          mengaplikasi: [
+            'Murid mengumpulkan data, mengolah informasi, dan memverifikasi temuan bersama kelompok.',
+            'Murid menerapkan konsep yang ditemukan pada latihan kontekstual.'
+          ],
+          merefleksi: [
+            'Murid menarik generalisasi atau kesimpulan bersama guru.',
+            'Murid menuliskan pemahaman baru pada jurnal refleksi.'
+          ]
+        },
+        'Cooperative Learning': {
+          memahami: [
+            'Guru menyampaikan tujuan pembelajaran dan memotivasi murid. Murid memahami materi dasar secara singkat.',
+            'Murid dibagi ke dalam kelompok heterogen dan memahami peran masing-masing.'
+          ],
+          mengaplikasi: [
+            'Murid bekerja sama menyelesaikan lembar kerja kelompok dengan saling membantu.',
+            'Kelompok mempresentasikan hasil diskusi untuk ditanggapi kelompok lain.'
+          ],
+          merefleksi: [
+            'Guru mengevaluasi hasil belajar dan memberikan penghargaan kepada kelompok.',
+            'Murid merefleksikan efektivitas kerja sama dalam kelompok.'
+          ]
+        }
+      };
+
+      const DEFAULT_RPP_KEGIATAN = {
+        memahami: [
+          'Murid mengamati video atau ilustrasi yang berkaitan dengan materi. Murid mencatat hal-hal penting.',
+          'Murid berdiskusi menjawab pertanyaan pemantik dari guru untuk menggali pengetahuan awal.'
+        ],
+        mengaplikasi: [
+          'Murid berkolaborasi mengerjakan LKPD untuk menerapkan konsep pada masalah nyata.',
+          'Murid mempresentasikan hasil kerja kelompok dan menerima umpan balik.'
+        ],
+        merefleksi: [
+          'Murid menyimpulkan materi yang telah dipelajari dengan bahasa sendiri.',
+          'Murid mengisi lembar refleksi diri tentang hal yang sudah dikuasai dan yang perlu ditingkatkan.'
+        ]
+      };
+
+      const defaultState = {
+        cp: [
+          {
+            kode: 'CP-1',
+            elemen: 'Bilangan',
+            fase: 'Fase C',
+            deskripsi: 'Peserta didik dapat menunjukkan pemahaman dan intuisi bilangan pada bilangan cacah sampai 1.000.000, melakukan operasi hitung campuran, serta menyelesaikan masalah kontekstual yang berkaitan dengan pecahan dan desimal.'
+          }
+        ],
+        cpDpl: {
+          'CP-1': 'Penalaran Kritis, Kolaborasi'
+        },
+        analisis: [
+          {
+            cp_kode: 'CP-1',
+            materi: 'Bilangan cacah',
+            tp_kode: 'TP-1.1',
+            rumusan: 'Peserta didik mampu memahami dan menerapkan bilangan cacah secara tepat dalam masalah kontekstual.',
+            dpl: 'Penalaran Kritis, Kolaborasi'
+          }
+        ],
+        atp: [
+          {
+            urutan: 1,
+            tp_kode: 'TP-1.1',
+            rumusan: 'Peserta didik mampu memahami dan menerapkan bilangan cacah secara tepat dalam masalah kontekstual.',
+            indikator: 'Mengidentifikasi konsep bilangan cacah dan menyelesaikan soal kontekstual sederhana.',
+            semester: 'Ganjil',
+            jp: 4
+          }
+        ],
+        prota: [
+          {
+            smt: 'Ganjil',
+            unit: 'TP-1.1',
+            materi: 'Peserta didik mampu memahami dan menerapkan bilangan cacah secara tepat dalam masalah kontekstual. (Topik: Mengidentifikasi konsep bilangan cacah dan menyelesaikan soal kontekstual sederhana.)',
+            jp: 4,
+            ket: 'Tatap muka'
+          }
+        ],
+        promes: [
+          {
+            smt: 'Ganjil',
+            bulan: 'Juli',
+            minggu: 'Minggu 1–2',
+            materi: 'TP-1.1 — Peserta didik mampu memahami dan menerapkan bilangan cacah secara tepat dalam masalah kontekstual.',
+            jp: 4
+          }
+        ],
+        rpp: [],
+        asesmen: [],
+        nilai: [
+          {
+            nis: '001',
+            nama: 'Andi Pratama',
+            formatif: 'Paham: Murid memahami konsep utama dengan baik dan dapat menyelesaikan tugas secara mandiri.',
+            sumatif: 85,
+            kktp: 75,
+            catatan: 'Pengayaan'
+          },
+          {
+            nis: '002',
+            nama: 'Budi Santoso',
+            formatif: 'Perlu Bimbingan: Murid masih kesulitan memahami konsep dasar dan memerlukan pendampingan intensif.',
+            sumatif: 68,
+            kktp: 75,
+            catatan: 'Remidi'
+          }
+        ],
+        remidi: [],
+        hasilRemidi: [],
+        referensi: [
+          {
+            judul: 'Ruang GTK (Platform Merdeka Mengajar)',
+            kategori: 'Portal Resmi',
+            url: 'https://guru.kemendikdasmen.go.id/',
+            keterangan: 'Portal resmi GTK untuk perangkat ajar, CP/ATP, pelatihan mandiri, komunitas, dan asesmen.'
+          },
+          {
+            judul: 'Tentang Kurikulum Nasional (Kemendikdasmen)',
+            kategori: 'Panduan Kurikulum',
+            url: 'https://guru.kemendikdasmen.go.id/tentang-kurikulum-merdeka',
+            keterangan: 'Informasi garis besar Kurikulum Nasional, struktur kurikulum, CP, ATP, dan panduan asesmen.'
+          },
+          {
+            judul: 'Portal Resmi Kemendikdasmen & JDIH Regulasi',
+            kategori: 'Regulasi',
+            url: 'https://www.kemendikdasmen.go.id/',
+            keterangan: 'Portal resmi Kementerian Pendidikan Dasar dan Menengah serta akses layanan JDIH dan peraturan terbaru.'
+          },
+          {
+            judul: 'SIBI - Sistem Informasi Perbukuan Indonesia',
+            kategori: 'Media / Bahan Ajar',
+            url: 'https://buku.kemendikdasmen.go.id/',
+            keterangan: 'Akses gratis buku teks Kurikulum Merdeka, buku panduan guru, buku audio, dan buku nonteks resmi.'
+          },
+          {
+            judul: 'Rapor Pendidikan Indonesia',
+            kategori: 'Portal Resmi',
+            url: 'https://raporpendidikan.kemendikdasmen.go.id/',
+            keterangan: 'Data evaluasi mutu pendidikan satuan pendidikan sebagai dasar perencanaan berbasis data.'
+          },
+          {
+            judul: 'Rumah Pendidikan (Pengganti Rumah Belajar)',
+            kategori: 'Media / Bahan Ajar',
+            url: 'https://rumah.pendidikan.go.id/',
+            keterangan: 'Portal layanan terpadu Kemendikdasmen untuk Ruang GTK, Ruang Murid, sumber belajar, dan Studio Guru.'
+          }
+        ]
+      };
+
+      let state = loadState();
+      const editIdx = {};
+
+      const REMIDI_OPTIONS = {
+        Pengayaan: [
+          'Pemberian soal tantangan tingkat lanjut (HOTS).',
+          'Menjadi tutor sebaya membantu teman yang belum tuntas.',
+          'Proyek mini atau eksplorasi materi lebih dalam secara mandiri.',
+          'Membuat ringkasan / infografis materi untuk dipresentasikan.'
+        ],
+        Remidi: [
+          'Pembelajaran ulang secara terbimbing pada materi yang belum dikuasai.',
+          'Pendampingan individu / kelompok kecil dengan latihan soal bertahap.',
+          'Pemberian contoh konkret dan pemanfaatan media visual sederhana.',
+          'Tes ulang atau tugas perbaikan pada indikator yang belum tuntas.'
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, JSON.parse(JSON.stringify(defaultState)), parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function on(id, evt, fn) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(evt, fn);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatPerSentence(text) {
+        if (!text) return '-';
+        return esc(text)
+          .replace(/\.\s+/g, '.<br>')
+          .replace(/\n/g, '<br>');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.style.display = 'block';
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+      }
+
+      function actionBtns(sec, idx) {
+        return `<button type="button" class="btn btn-outline btn-sm" data-act="edit" data-sec="${sec}" data-idx="${idx}">✏️</button>
+                <button type="button" class="btn btn-danger btn-sm" data-act="del" data-sec="${sec}" data-idx="${idx}">🗑️</button>`;
+      }
+
+      function resetForm(sec, ids, btnSaveId, btnCancelId, label) {
+        delete editIdx[sec];
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        const bs = document.getElementById(btnSaveId);
+        if (bs) bs.textContent = label;
+        const bc = document.getElementById(btnCancelId);
+        if (bc) bc.style.display = 'none';
+      }
+
+      function calcNilai(n) {
+        const s = Number(n.sumatif) || 0;
+        const k = Number(n.kktp) || 75;
+        const tuntas = s >= k;
+        let pred = 'D';
+        if (s >= 90) pred = 'A';
+        else if (s >= 80) pred = 'B';
+        else if (s >= k) pred = 'C';
+        return { tuntas, pred };
+      }
+
+      function updateAutoTindakLanjut() {
+        const sumEl = document.getElementById('nl_sumatif');
+        const kktpEl = document.getElementById('nl_kktp');
+        const catEl = document.getElementById('nl_catatan');
+        if (!sumEl || !kktpEl || !catEl) return;
+        const s = Number(sumEl.value) || 0;
+        const k = Number(kktpEl.value) || 75;
+        catEl.value = s >= k ? 'Pengayaan' : 'Remidi';
+      }
+
+      function getAllTPList() {
+        const map = new Map();
+        (state.analisis || []).forEach(a => {
+          if (a.tp_kode) {
+            map.set(a.tp_kode, {
+              tp_kode: a.tp_kode,
+              rumusan: a.rumusan || '',
+              materi: a.materi || '',
+              dpl: a.dpl || (state.cpDpl && state.cpDpl[a.cp_kode]) || '',
+              semester: 'Ganjil',
+              jp: 4,
+              indikator: a.materi ? `Memahami dan menerapkan ${a.materi}.` : ''
+            });
+          }
+        });
+        (state.atp || []).forEach(a => {
+          if (a.tp_kode) {
+            const prev = map.get(a.tp_kode) || {};
+            map.set(a.tp_kode, {
+              tp_kode: a.tp_kode,
+              rumusan: a.rumusan || prev.rumusan || '',
+              materi: prev.materi || '',
+              dpl: prev.dpl || '',
+              semester: a.semester || 'Ganjil',
+              jp: a.jp || 4,
+              indikator: a.indikator || prev.indikator || ''
+            });
+          }
+        });
+        return Array.from(map.values());
+      }
+
+      function refreshCpDropdown() {
+        const sel = document.getElementById('an_cp_kode');
+        if (!sel) return;
+        const cur = sel.value;
+        sel.innerHTML = (state.cp || []).map(c => `<option value="${esc(c.kode)}">${esc(c.kode)} — ${esc(c.elemen)}</option>`).join('');
+        if (cur) sel.value = cur;
+        renderDplChips();
+        renderMateriChips();
+      }
+
+      function renderDplChips() {
+        const box = document.getElementById('chips-dpl');
+        if (!box) return;
+        const dplInput = document.getElementById('an_dpl');
+        const activeList = (dplInput ? dplInput.value : '').split(',').map(s => s.trim()).filter(Boolean);
+        box.innerHTML = DPL_LIST.map(d => {
+          const isAct = activeList.includes(d) ? 'active-dpl' : '';
+          return `<button type="button" class="chip-pill ${isAct}" data-dpl="${esc(d)}">${esc(d)}</button>`;
+        }).join('');
+      }
+
+      function renderMateriChips() {
+        const box = document.getElementById('chips-materi');
+        const tpBox = document.getElementById('chips-kodetp');
+        if (!box) return;
+        const cpKode = document.getElementById('an_cp_kode') ? document.getElementById('an_cp_kode').value : '';
+        const cp = (state.cp || []).find(c => c.kode === cpKode);
+        const suggestions = cp ? (cp.deskripsi.split(/[.,;]/).map(s => s.trim()).filter(s => s.length > 4).slice(0, 4)) : ['Konsep Dasar'];
+        box.innerHTML = suggestions.map(s => `<button type="button" class="chip-pill" data-materi="${esc(s)}">${esc(s)}</button>`).join('');
+        if (tpBox && cpKode) {
+          const num = cpKode.replace(/\D/g, '') || '1';
+          tpBox.innerHTML = [1, 2, 3].map(i => `<button type="button" class="chip-pill" data-kodetp="TP-${num}.${i}">TP-${num}.${i}</button>`).join('');
+        }
+      }
+
+      function fillTpSelect(id) {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const list = getAllTPList();
+        sel.innerHTML = `<option value="">-- Pilih Kode TP --</option>` + list.map(t => `<option value="${esc(t.tp_kode)}">${esc(t.tp_kode)} — ${esc(t.rumusan.slice(0, 50))}</option>`).join('');
+      }
+
+      function refreshAtpTpDropdown() { fillTpSelect('atp_tp_select'); }
+      function refreshProtaTpDropdown() { fillTpSelect('prota_tp_select'); }
+      function refreshPromesTpDropdown() { fillTpSelect('promes_tp_select'); }
+      function refreshAsesmenTpDropdown() { fillTpSelect('as_tp_select'); }
+
+      function refreshRppTpCheckboxes() {
+        const box = document.getElementById('rpp-tp-checkboxes');
+        if (!box) return;
+        const list = getAllTPList();
+        box.innerHTML = list.map(t => `
+          <label class="tp-cb-label">
+            <input type="checkbox" class="rpp-tp-cb" value="${esc(t.tp_kode)}" />
+            <span><strong>${esc(t.tp_kode)}</strong></span>
+          </label>
+        `).join('') || '<span style="font-size:0.8rem;color:var(--muted);">Belum ada TP tersedia.</span>';
+      }
+
+      function renderRppDesainChips() {
+        ['pedagogis', 'kemitraan', 'lingkungan', 'digital'].forEach(k => {
+          const box = document.getElementById('chips-rpp-' + k);
+          if (!box) return;
+          const opts = RPP_DESAIN_OPTIONS[k] || [];
+          box.innerHTML = opts.map(o => `<button type="button" class="chip-pill" data-rpp-field="${k}" data-rpp-val="${esc(o)}">${esc(o)}</button>`).join('') +
+            `<button type="button" class="chip-pill" data-rpp-manual-open="${k}">+ Lainnya (Manual)</button>`;
+        });
+        const ped = document.getElementById('rpp_pedagogis') ? document.getElementById('rpp_pedagogis').value : '';
+        const matchedKey = Object.keys(SINTAKS_MAP).find(k => ped.includes(k));
+        const src = matchedKey ? SINTAKS_MAP[matchedKey] : DEFAULT_RPP_KEGIATAN;
+        ['memahami', 'mengaplikasi', 'merefleksi'].forEach(stage => {
+          const box = document.getElementById('chips-rpp-' + stage);
+          if (!box) return;
+          const cls = matchedKey ? 'chip-pill sintaks-chip' : 'chip-pill';
+          box.innerHTML = (src[stage] || []).map(txt => `<button type="button" class="${cls}" data-rpp-field="${stage}" data-rpp-val="${esc(txt)}">+ ${esc(txt.slice(0, 65))}${txt.length > 65 ? '...' : ''}</button>`).join('') +
+            `<button type="button" class="chip-pill" data-rpp-manual-open="${stage}">+ Lainnya (Manual)</button>`;
+        });
+      }
+
+      function renderAsesmenChips() {
+        const jenis = document.getElementById('as_jenis') ? document.getElementById('as_jenis').value : 'Formatif';
+        const data = {
+          bentuk: ['Tes tertulis', 'Observasi', 'Unjuk kerja / Praktik', 'Kuis lisan', 'Penilaian produk'],
+          soal: [
+            `Peserta didik menjelaskan konsep utama (${jenis}).`,
+            'Peserta didik menyelesaikan soal studi kasus kontekstual.',
+            'Peserta didik mempresentasikan hasil diskusi kelompok.'
+          ],
+          rubrik: [
+            'Skor 4: Sangat tepat & lengkap; Skor 3: Tepat; Skor 2: Cukup; Skor 1: Perlu bimbingan.',
+            'Kunci jawaban sesuai langkah penyelesaian yang benar dan logis.'
+          ]
+        };
+        ['bentuk', 'soal', 'rubrik'].forEach(k => {
+          const box = document.getElementById('chips-as-' + k);
+          if (!box) return;
+          box.innerHTML = data[k].map(v => `<button type="button" class="chip-pill" data-as-field="${k}" data-as-val="${esc(v)}">${esc(v)}</button>`).join('') +
+            `<button type="button" class="chip-pill" data-as-manual-open="${k}">+ Lainnya (Manual)</button>`;
+        });
+      }
+
+      function renderRemidiChips() {
+        const box = document.getElementById('chips-rm-kegiatan');
+        const jenisEl = document.getElementById('rm_jenis');
+        if (!box || !jenisEl) return;
+        const jenis = jenisEl.value === 'Pengayaan' ? 'Pengayaan' : 'Remidi';
+        box.innerHTML = (REMIDI_OPTIONS[jenis] || []).map(v => `<button type="button" class="chip-pill" data-rm-append="${esc(v)}">${esc(v)}</button>`).join('') +
+          `<button type="button" class="chip-pill" id="btnOpenManualRmKegiatan">+ Lainnya (Manual)</button>`;
+      }
+
+      // NAV TABS
+      on('navTabs', 'click', e => {
+        const btn = e.target.closest('.nav-tab');
+        if (!btn) return;
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        const sec = document.getElementById(btn.dataset.tab);
+        if (sec) sec.classList.add('active');
+      });
+
+      // DELEGATED TABLE EDIT/DELETE
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const act = btn.dataset.act;
+        const sec = btn.dataset.sec;
+        const idx = Number(btn.dataset.idx);
+        if (act === 'del') {
+          if (Array.isArray(state[sec])) {
+            state[sec].splice(idx, 1);
+            persist();
+            renderAll();
+            showToast('Data berhasil dihapus.');
+          }
+        } else if (act === 'edit') {
+          startEdit(sec, idx);
+        }
+      });
+
+      // 1. CP
+      on('btnSaveCP', 'click', () => {
+        const obj = {
+          kode: document.getElementById('cp_kode').value.trim(),
+          elemen: document.getElementById('cp_elemen').value.trim(),
+          fase: document.getElementById('cp_fase').value,
+          deskripsi: document.getElementById('cp_deskripsi').value.trim()
+        };
+        if (!obj.kode || !obj.deskripsi) return showToast('Kode CP dan Deskripsi wajib diisi!');
+        if (editIdx.cp !== undefined) state.cp[editIdx.cp] = obj;
+        else state.cp.push(obj);
+        resetForm('cp', ['cp_kode', 'cp_elemen', 'cp_deskripsi'], 'btnSaveCP', 'btnCancelCP', '+ Tambah CP');
+        persist();
+        renderAll();
+        showToast('CP tersimpan!');
+      });
+      on('btnCancelCP', 'click', () => resetForm('cp', ['cp_kode', 'cp_elemen', 'cp_deskripsi'], 'btnSaveCP', 'btnCancelCP', '+ Tambah CP'));
+
+      // 2. ANALISIS CP -> TP
+      on('an_cp_kode', 'change', () => {
+        const cpKode = document.getElementById('an_cp_kode').value;
+        document.getElementById('an_dpl').value = (state.cpDpl && state.cpDpl[cpKode]) || '';
+        renderDplChips();
+        renderMateriChips();
+      });
+      on('chips-dpl', 'click', e => {
+        const b = e.target.closest('[data-dpl]');
+        if (!b) return;
+        const val = b.dataset.dpl;
+        const inp = document.getElementById('an_dpl');
+        let list = inp.value.split(',').map(s => s.trim()).filter(Boolean);
+        if (list.includes(val)) list = list.filter(x => x !== val);
+        else list.push(val);
+        inp.value = list.join(', ');
+        renderDplChips();
+      });
+      on('chips-materi', 'click', e => {
+        const b = e.target.closest('[data-materi]');
+        if (b) document.getElementById('an_materi').value = b.dataset.materi;
+      });
+      on('chips-kodetp', 'click', e => {
+        const b = e.target.closest('[data-kodetp]');
+        if (b) {
+          document.getElementById('an_tp_kode').value = b.dataset.kodetp;
+          const mat = document.getElementById('an_materi').value.trim() || 'materi ini';
+          document.getElementById('an_tp_rumusan').value = `Peserta didik mampu memahami dan menerapkan ${mat} secara tepat dalam konteks nyata.`;
+        }
+      });
+      on('btnGenTP', 'click', () => {
+        const mat = document.getElementById('an_materi').value.trim() || 'materi esensial';
+        document.getElementById('an_tp_rumusan').value = `Peserta didik mampu memahami, menganalisis, dan menerapkan ${mat} dalam menyelesaikan masalah kontekstual.`;
+      });
+      on('btnSaveAnalisis', 'click', () => {
+        const obj = {
+          cp_kode: document.getElementById('an_cp_kode').value,
+          materi: document.getElementById('an_materi').value.trim(),
+          tp_kode: document.getElementById('an_tp_kode').value.trim(),
+          rumusan: document.getElementById('an_tp_rumusan').value.trim(),
+          dpl: document.getElementById('an_dpl').value.trim()
+        };
+        if (!obj.tp_kode || !obj.rumusan) return showToast('Kode TP dan Rumusan TP wajib diisi!');
+        state.cpDpl = state.cpDpl || {};
+        if (obj.cp_kode && obj.dpl) state.cpDpl[obj.cp_kode] = obj.dpl;
+        if (editIdx.analisis !== undefined) state.analisis[editIdx.analisis] = obj;
+        else state.analisis.push(obj);
+        resetForm('analisis', ['an_materi', 'an_tp_kode', 'an_tp_rumusan'], 'btnSaveAnalisis', 'btnCancelAnalisis', '+ Tambah Analisis & TP');
+        persist();
+        renderAll();
+        showToast('Analisis CP → TP tersimpan!');
+      });
+      on('btnCancelAnalisis', 'click', () => resetForm('analisis', ['an_materi', 'an_tp_kode', 'an_tp_rumusan'], 'btnSaveAnalisis', 'btnCancelAnalisis', '+ Tambah Analisis & TP'));
+
+      // 3. ATP
+      on('atp_tp_select', 'change', function () {
+        const t = getAllTPList().find(x => x.tp_kode === this.value);
+        if (!t) return;
+        document.getElementById('atp_tp_kode').value = t.tp_kode;
+        document.getElementById('atp_rumusan').value = t.rumusan;
+        document.getElementById('atp_indikator').value = t.indikator || (t.materi ? `Memahami ${t.materi}.` : '');
+        document.getElementById('atp_semester').value = t.semester || 'Ganjil';
+        document.getElementById('atp_jp').value = t.jp || 4;
+      });
+      on('btnSaveATP', 'click', () => {
+        const obj = {
+          urutan: Number(document.getElementById('atp_urutan').value) || 1,
+          tp_kode: document.getElementById('atp_tp_kode').value.trim(),
+          rumusan: document.getElementById('atp_rumusan').value.trim(),
+          indikator: document.getElementById('atp_indikator').value.trim(),
+          semester: document.getElementById('atp_semester').value,
+          jp: Number(document.getElementById('atp_jp').value) || 4
+        };
+        if (!obj.tp_kode) return showToast('Kode TP wajib diisi!');
+        if (editIdx.atp !== undefined) state.atp[editIdx.atp] = obj;
+        else state.atp.push(obj);
+        resetForm('atp', ['atp_tp_kode', 'atp_rumusan', 'atp_indikator'], 'btnSaveATP', 'btnCancelATP', '+ Tambah ke ATP');
+        persist();
+        renderAll();
+        showToast('ATP tersimpan!');
+      });
+      on('btnCancelATP', 'click', () => resetForm('atp', ['atp_tp_kode', 'atp_rumusan', 'atp_indikator'], 'btnSaveATP', 'btnCancelATP', '+ Tambah ke ATP'));
+
+      // 4. PROTA
+      on('prota_tp_select', 'change', function () {
+        const t = getAllTPList().find(x => x.tp_kode === this.value);
+        if (!t) return;
+        document.getElementById('prota_smt').value = t.semester || 'Ganjil';
+        document.getElementById('prota_unit').value = t.tp_kode;
+        document.getElementById('prota_jp').value = t.jp || 4;
+        document.getElementById('prota_materi').value = t.rumusan + (t.indikator ? ` (Topik: ${t.indikator})` : '');
+      });
+      on('btnSaveProta', 'click', () => {
+        const obj = {
+          smt: document.getElementById('prota_smt').value,
+          unit: document.getElementById('prota_unit').value.trim(),
+          materi: document.getElementById('prota_materi').value.trim(),
+          jp: Number(document.getElementById('prota_jp').value) || 4,
+          ket: document.getElementById('prota_ket').value.trim()
+        };
+        if (!obj.materi) return showToast('Materi wajib diisi!');
+        if (editIdx.prota !== undefined) state.prota[editIdx.prota] = obj;
+        else state.prota.push(obj);
+        resetForm('prota', ['prota_unit', 'prota_materi', 'prota_ket'], 'btnSaveProta', 'btnCancelProta', '+ Tambah Program Tahunan');
+        persist();
+        renderAll();
+        showToast('Prota tersimpan!');
+      });
+      on('btnCancelProta', 'click', () => resetForm('prota', ['prota_unit', 'prota_materi', 'prota_ket'], 'btnSaveProta', 'btnCancelProta', '+ Tambah Program Tahunan'));
+
+      // 5. PROMES
+      on('promes_tp_select', 'change', function () {
+        const t = getAllTPList().find(x => x.tp_kode === this.value);
+        if (!t) return;
+        document.getElementById('promes_smt').value = t.semester || 'Ganjil';
+        document.getElementById('promes_jp').value = t.jp || 4;
+        document.getElementById('promes_materi').value = `${t.tp_kode} — ${t.rumusan}`;
+      });
+      on('btnSavePromes', 'click', () => {
+        const obj = {
+          smt: document.getElementById('promes_smt').value,
+          bulan: document.getElementById('promes_bulan').value.trim(),
+          minggu: document.getElementById('promes_minggu').value.trim(),
+          materi: document.getElementById('promes_materi').value.trim(),
+          jp: Number(document.getElementById('promes_jp').value) || 4
+        };
+        if (!obj.materi) return showToast('Materi wajib diisi!');
+        if (editIdx.promes !== undefined) state.promes[editIdx.promes] = obj;
+        else state.promes.push(obj);
+        resetForm('promes', ['promes_bulan', 'promes_minggu', 'promes_materi'], 'btnSavePromes', 'btnCancelPromes', '+ Tambah Program Semester');
+        persist();
+        renderAll();
+        showToast('Promes tersimpan!');
+      });
+      on('btnCancelPromes', 'click', () => resetForm('promes', ['promes_bulan', 'promes_minggu', 'promes_materi'], 'btnSavePromes', 'btnCancelPromes', '+ Tambah Program Semester'));
+
+      // 6. RPP
+      on('btnApplyRppTp', 'click', () => {
+        const checked = Array.from(document.querySelectorAll('.rpp-tp-cb:checked')).map(cb => cb.value);
+        if (!checked.length) return showToast('Pilih minimal 1 Kode TP.');
+        const all = getAllTPList().filter(t => checked.includes(t.tp_kode));
+        document.getElementById('rpp_tp_kode').value = checked.join(', ');
+        document.getElementById('rpp_tujuan').value = all.map(t => `${t.tp_kode}: ${t.rumusan}`).join('\n');
+        const dpls = Array.from(new Set(all.flatMap(t => (t.dpl || '').split(',').map(s => s.trim()).filter(Boolean))));
+        document.getElementById('rpp_dpl').value = dpls.join(', ');
+        showToast('TP terpilih berhasil disinkronkan!');
+      });
+      on('btnAutoSintaksRpp', 'click', () => {
+        const ped = document.getElementById('rpp_pedagogis').value || '';
+        const key = Object.keys(SINTAKS_MAP).find(k => ped.includes(k));
+        const src = key ? SINTAKS_MAP[key] : DEFAULT_RPP_KEGIATAN;
+        document.getElementById('rpp_memahami').value = src.memahami.join('\n');
+        document.getElementById('rpp_mengaplikasi').value = src.mengaplikasi.join('\n');
+        document.getElementById('rpp_merefleksi').value = src.merefleksi.join('\n');
+        showToast('Pengalaman belajar terisi otomatis!');
+      });
+      const rppSec = document.getElementById('sec-rpp');
+      if (rppSec) {
+        rppSec.addEventListener('click', e => {
+          const chip = e.target.closest('[data-rpp-field]');
+          if (chip) {
+            const f = chip.dataset.rppField;
+            const v = chip.dataset.rppVal;
+            const el = document.getElementById('rpp_' + f);
+            if (el) {
+              const isArea = el.tagName === 'TEXTAREA';
+              const sep = isArea ? '\n' : ', ';
+              el.value = el.value.trim() ? el.value.trim() + sep + v : v;
+              if (f === 'pedagogis') renderRppDesainChips();
+            }
+            return;
+          }
+          const openBtn = e.target.closest('[data-rpp-manual-open]');
+          if (openBtn) {
+            const box = document.getElementById('manual-box-' + openBtn.dataset.rppManualOpen);
+            if (box) box.style.display = 'flex';
+            return;
+          }
+          const saveBtn = e.target.closest('[data-rpp-manual-save]');
+          if (saveBtn) {
+            const k = saveBtn.dataset.rppManualSave;
+            const inp = document.getElementById('manual-input-' + k);
+            const val = inp ? inp.value.trim() : '';
+            if (val) {
+              const target = document.getElementById('rpp_' + k);
+              if (target) {
+                const sep = target.tagName === 'TEXTAREA' ? '\n' : ', ';
+                target.value = target.value.trim() ? target.value.trim() + sep + val : val;
+              }
+              if (RPP_DESAIN_OPTIONS[k] && !RPP_DESAIN_OPTIONS[k].includes(val)) RPP_DESAIN_OPTIONS[k].push(val);
+              inp.value = '';
+              renderRppDesainChips();
+            }
+            const box = document.getElementById('manual-box-' + k);
+            if (box) box.style.display = 'none';
+          }
+        });
+      }
+      on('btnSaveRPP', 'click', () => {
+        const obj = {
+          judul: document.getElementById('rpp_judul').value.trim(),
+          pertemuan: document.getElementById('rpp_pertemuan').value.trim(),
+          tp_kode: document.getElementById('rpp_tp_kode').value.trim(),
+          dpl: document.getElementById('rpp_dpl').value.trim(),
+          lintas: document.getElementById('rpp_lintas').value.trim(),
+          tujuan: document.getElementById('rpp_tujuan').value.trim(),
+          pedagogis: document.getElementById('rpp_pedagogis').value.trim(),
+          kemitraan: document.getElementById('rpp_kemitraan').value.trim(),
+          lingkungan: document.getElementById('rpp_lingkungan').value.trim(),
+          digital: document.getElementById('rpp_digital').value.trim(),
+          memahami: document.getElementById('rpp_memahami').value.trim(),
+          mengaplikasi: document.getElementById('rpp_mengaplikasi').value.trim(),
+          merefleksi: document.getElementById('rpp_merefleksi').value.trim(),
+          asesmen: document.getElementById('rpp_asesmen').value.trim()
+        };
+        if (!obj.judul) return showToast('Judul / Topik wajib diisi!');
+        if (editIdx.rpp !== undefined) state.rpp[editIdx.rpp] = obj;
+        else state.rpp.push(obj);
+        resetForm('rpp', ['rpp_judul', 'rpp_pertemuan', 'rpp_tp_kode', 'rpp_dpl', 'rpp_lintas', 'rpp_tujuan', 'rpp_pedagogis', 'rpp_kemitraan', 'rpp_lingkungan', 'rpp_digital', 'rpp_memahami', 'rpp_mengaplikasi', 'rpp_merefleksi', 'rpp_asesmen'], 'btnSaveRPP', 'btnCancelRPP', '+ Simpan Perencanaan Pembelajaran');
+        persist();
+        renderAll();
+        showToast('Perencanaan Pembelajaran tersimpan!');
+      });
+      on('btnCancelRPP', 'click', () => resetForm('rpp', ['rpp_judul', 'rpp_pertemuan', 'rpp_tp_kode', 'rpp_dpl', 'rpp_lintas', 'rpp_tujuan', 'rpp_pedagogis', 'rpp_kemitraan', 'rpp_lingkungan', 'rpp_digital', 'rpp_memahami', 'rpp_mengaplikasi', 'rpp_merefleksi', 'rpp_asesmen'], 'btnSaveRPP', 'btnCancelRPP', '+ Simpan Perencanaan Pembelajaran'));
+
+      // 7. ASESMEN
+      on('as_jenis', 'change', renderAsesmenChips);
+      on('as_tp_select', 'change', function () {
+        if (this.value) document.getElementById('as_tp').value = this.value;
+      });
+      const asSec = document.getElementById('sec-asesmen');
+      if (asSec) {
+        asSec.addEventListener('click', e => {
+          const chip = e.target.closest('[data-as-field]');
+          if (chip) {
+            const el = document.getElementById('as_' + chip.dataset.asField);
+            if (el) el.value = el.value.trim() ? el.value.trim() + '\n' + chip.dataset.asVal : chip.dataset.asVal;
+            return;
+          }
+          const openBtn = e.target.closest('[data-as-manual-open]');
+          if (openBtn) {
+            const box = document.getElementById('manual-box-as-' + openBtn.dataset.asManualOpen);
+            if (box) box.style.display = 'flex';
+            return;
+          }
+          const saveBtn = e.target.closest('[data-as-manual-save]');
+          if (saveBtn) {
+            const k = saveBtn.dataset.asManualSave;
+            const inp = document.getElementById('manual-input-as-' + k);
+            if (inp && inp.value.trim()) {
+              const el = document.getElementById('as_' + k);
+              if (el) el.value = el.value.trim() ? el.value.trim() + '\n' + inp.value.trim() : inp.value.trim();
+              inp.value = '';
+            }
+            const box = document.getElementById('manual-box-as-' + k);
+            if (box) box.style.display = 'none';
+          }
+        });
+      }
+      on('btnSaveAsesmen', 'click', () => {
+        const obj = {
+          jenis: document.getElementById('as_jenis').value,
+          tp: document.getElementById('as_tp').value.trim(),
+          bentuk: document.getElementById('as_bentuk').value.trim(),
+          skor: Number(document.getElementById('as_skor').value) || 100,
+          soal: document.getElementById('as_soal').value.trim(),
+          rubrik: document.getElementById('as_rubrik').value.trim()
+        };
+        if (!obj.soal) return showToast('Indikator / Soal wajib diisi!');
+        if (editIdx.asesmen !== undefined) state.asesmen[editIdx.asesmen] = obj;
+        else state.asesmen.push(obj);
+        resetForm('asesmen', ['as_tp', 'as_bentuk', 'as_soal', 'as_rubrik'], 'btnSaveAsesmen', 'btnCancelAsesmen', '+ Tambah Instrumen Asesmen');
+        persist();
+        renderAll();
+        showToast('Instrumen asesmen tersimpan!');
+      });
+      on('btnCancelAsesmen', 'click', () => resetForm('asesmen', ['as_tp', 'as_bentuk', 'as_soal', 'as_rubrik'], 'btnSaveAsesmen', 'btnCancelAsesmen', '+ Tambah Instrumen Asesmen'));
+
+      // 8. HASIL ASESMEN
+      on('nl_formatif_level', 'change', function () {
+        document.getElementById('nl_formatif').value = this.value;
+      });
+      on('nl_sumatif', 'input', updateAutoTindakLanjut);
+      on('nl_kktp', 'input', updateAutoTindakLanjut);
+      on('btnSaveNilai', 'click', () => {
+        updateAutoTindakLanjut();
+        const obj = {
+          nis: document.getElementById('nl_nis').value.trim(),
+          nama: document.getElementById('nl_nama').value.trim(),
+          kktp: Number(document.getElementById('nl_kktp').value) || 75,
+          formatif: document.getElementById('nl_formatif').value.trim(),
+          sumatif: Number(document.getElementById('nl_sumatif').value) || 0,
+          catatan: document.getElementById('nl_catatan').value.trim()
+        };
+        if (!obj.nama) return showToast('Nama murid wajib diisi!');
+        if (editIdx.nilai !== undefined) state.nilai[editIdx.nilai] = obj;
+        else state.nilai.push(obj);
+        resetForm('nilai', ['nl_nis', 'nl_nama'], 'btnSaveNilai', 'btnCancelNilai', '+ Simpan Nilai Siswa');
+        persist();
+        renderAll();
+        showToast('Hasil asesmen tersimpan!');
+      });
+      on('btnCancelNilai', 'click', () => resetForm('nilai', ['nl_nis', 'nl_nama'], 'btnSaveNilai', 'btnCancelNilai', '+ Simpan Nilai Siswa'));
+
+      function startEdit(sec, idx) {
+        const item = (state[sec] || [])[idx];
+        if (!item) return;
+        editIdx[sec] = idx;
+        if (sec === 'cp') {
+          document.getElementById('cp_kode').value = item.kode || '';
+          document.getElementById('cp_elemen').value = item.elemen || '';
+          document.getElementById('cp_fase').value = item.fase || 'Fase C';
+          document.getElementById('cp_deskripsi').value = item.deskripsi || '';
+          document.getElementById('btnSaveCP').textContent = '💾 Simpan Perubahan CP';
+          document.getElementById('btnCancelCP').style.display = 'inline-flex';
+        } else if (sec === 'analisis') {
+          document.getElementById('an_cp_kode').value = item.cp_kode || '';
+          document.getElementById('an_materi').value = item.materi || '';
+          document.getElementById('an_tp_kode').value = item.tp_kode || '';
+          document.getElementById('an_tp_rumusan').value = item.rumusan || '';
+          document.getElementById('an_dpl').value = item.dpl || '';
+          document.getElementById('btnSaveAnalisis').textContent = '💾 Simpan Perubahan Analisis';
+          document.getElementById('btnCancelAnalisis').style.display = 'inline-flex';
+        } else if (sec === 'atp') {
+          document.getElementById('atp_urutan').value = item.urutan || 1;
+          document.getElementById('atp_tp_kode').value = item.tp_kode || '';
+          document.getElementById('atp_rumusan').value = item.rumusan || '';
+          document.getElementById('atp_indikator').value = item.indikator || '';
+          document.getElementById('atp_semester').value = item.semester || 'Ganjil';
+          document.getElementById('atp_jp').value = item.jp || 4;
+          document.getElementById('btnSaveATP').textContent = '💾 Simpan Perubahan ATP';
+          document.getElementById('btnCancelATP').style.display = 'inline-flex';
+        } else if (sec === 'prota') {
+          document.getElementById('prota_smt').value = item.smt || 'Ganjil';
+          document.getElementById('prota_unit').value = item.unit || '';
+          document.getElementById('prota_materi').value = item.materi || '';
+          document.getElementById('prota_jp').value = item.jp || 4;
+          document.getElementById('prota_ket').value = item.ket || '';
+          document.getElementById('btnSaveProta').textContent = '💾 Simpan Perubahan Prota';
+          document.getElementById('btnCancelProta').style.display = 'inline-flex';
+        } else if (sec === 'promes') {
+          document.getElementById('promes_smt').value = item.smt || 'Ganjil';
+          document.getElementById('promes_bulan').value = item.bulan || '';
+          document.getElementById('promes_minggu').value = item.minggu || '';
+          document.getElementById('promes_materi').value = item.materi || '';
+          document.getElementById('promes_jp').value = item.jp || 4;
+          document.getElementById('btnSavePromes').textContent = '💾 Simpan Perubahan Promes';
+          document.getElementById('btnCancelPromes').style.display = 'inline-flex';
+        } else if (sec === 'rpp') {
+          document.getElementById('rpp_judul').value = item.judul || '';
+          document.getElementById('rpp_pertemuan').value = item.pertemuan || '';
+          document.getElementById('rpp_tp_kode').value = item.tp_kode || '';
+          document.getElementById('rpp_dpl').value = item.dpl || '';
+          document.getElementById('rpp_lintas').value = item.lintas || '';
+          document.getElementById('rpp_tujuan').value = item.tujuan || '';
+          document.getElementById('rpp_pedagogis').value = item.pedagogis || '';
+          document.getElementById('rpp_kemitraan').value = item.kemitraan || '';
+          document.getElementById('rpp_lingkungan').value = item.lingkungan || '';
+          document.getElementById('rpp_digital').value = item.digital || '';
+          document.getElementById('rpp_memahami').value = item.memahami || '';
+          document.getElementById('rpp_mengaplikasi').value = item.mengaplikasi || '';
+          document.getElementById('rpp_merefleksi').value = item.merefleksi || '';
+          document.getElementById('rpp_asesmen').value = item.asesmen || '';
+          document.getElementById('btnSaveRPP').textContent = '💾 Simpan Perubahan Perencanaan';
+          document.getElementById('btnCancelRPP').style.display = 'inline-flex';
+        } else if (sec === 'asesmen') {
+          document.getElementById('as_jenis').value = item.jenis || 'Formatif';
+          document.getElementById('as_tp').value = item.tp || '';
+          document.getElementById('as_bentuk').value = item.bentuk || '';
+          document.getElementById('as_skor').value = item.skor || 100;
+          document.getElementById('as_soal').value = item.soal || '';
+          document.getElementById('as_rubrik').value = item.rubrik || '';
+          document.getElementById('btnSaveAsesmen').textContent = '💾 Simpan Perubahan Asesmen';
+          document.getElementById('btnCancelAsesmen').style.display = 'inline-flex';
+        } else if (sec === 'nilai') {
+          document.getElementById('nl_nis').value = item.nis || '';
+          document.getElementById('nl_nama').value = item.nama || '';
+          document.getElementById('nl_kktp').value = item.kktp || 75;
+          document.getElementById('nl_formatif').value = item.formatif || '';
+          document.getElementById('nl_sumatif').value = item.sumatif || 0;
+          document.getElementById('nl_catatan').value = item.catatan || '';
+          document.getElementById('btnSaveNilai').textContent = '💾 Simpan Perubahan Nilai';
+          document.getElementById('btnCancelNilai').style.display = 'inline-flex';
+        } else if (sec === 'remidi') {
+          document.getElementById('rm_nis').value = item.nis || '';
+          document.getElementById('rm_nama').value = item.nama || '';
+          document.getElementById('rm_nilai').value = item.nilai || 0;
+          document.getElementById('rm_jenis').value = item.jenis || 'Remidi';
+          document.getElementById('rm_kegiatan').value = item.kegiatan || '';
+          document.getElementById('rm_waktu').value = item.waktu || '';
+          document.getElementById('btnSaveRemidi').textContent = '💾 Simpan Perubahan Program';
+          document.getElementById('btnCancelRemidi').style.display = 'inline-flex';
+          renderRemidiChips();
+        } else if (sec === 'hasilRemidi') {
+          document.getElementById('hr_nis').value = item.nis || '';
+          document.getElementById('hr_nama').value = item.nama || '';
+          document.getElementById('hr_jenis').value = item.jenis || 'Remidi';
+          document.getElementById('hr_tanggal').value = item.tanggal || '';
+          document.getElementById('hr_nilai_awal').value = item.nilai_awal || 0;
+          document.getElementById('hr_nilai_akhir').value = item.nilai_akhir || 0;
+          document.getElementById('hr_kegiatan').value = item.kegiatan || '';
+          document.getElementById('hr_status').value = item.status || 'Tuntas';
+          document.getElementById('hr_catatan').value = item.catatan || '';
+          document.getElementById('btnSaveHasilRemidi').textContent = '💾 Simpan Perubahan Hasil';
+          document.getElementById('btnCancelHasilRemidi').style.display = 'inline-flex';
+        } else if (sec === 'referensi') {
+          document.getElementById('ref_judul').value = item.judul || '';
+          document.getElementById('ref_kategori').value = item.kategori || 'Regulasi';
+          document.getElementById('ref_url').value = item.url || '';
+          document.getElementById('ref_keterangan').value = item.keterangan || '';
+          document.getElementById('btnSaveReferensi').textContent = '💾 Simpan Perubahan Referensi';
+          document.getElementById('btnCancelReferensi').style.display = 'inline-flex';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      on('rm_jenis', 'change', renderRemidiChips);
+
+      on('chips-rm-kegiatan', 'click', e => {
+        const app = e.target.closest('[data-rm-append]');
+        if (app) {
+          const val = app.getAttribute('data-rm-append');
+          const el = document.getElementById('rm_kegiatan');
+          if (el) el.value = el.value.trim() ? el.value.trim() + '\n' + val : val;
+          return;
+        }
+        if (e.target.closest('#btnOpenManualRmKegiatan')) {
+          const box = document.getElementById('manual-box-rm-kegiatan');
+          if (box) {
+            box.style.display = 'flex';
+            const inp = document.getElementById('manual-input-rm-kegiatan');
+            if (inp) inp.focus();
+          }
+        }
+      });
+
+      function addManualRmKegiatan() {
+        const inp = document.getElementById('manual-input-rm-kegiatan');
+        const val = inp ? inp.value.trim() : '';
+        if (val) {
+          const el = document.getElementById('rm_kegiatan');
+          if (el) el.value = el.value.trim() ? el.value.trim() + '\n' + val : val;
+          const jenis = document.getElementById('rm_jenis').value === 'Pengayaan' ? 'Pengayaan' : 'Remidi';
+          if (!REMIDI_OPTIONS[jenis].includes(val)) REMIDI_OPTIONS[jenis].push(val);
+          inp.value = '';
+          renderRemidiChips();
+        }
+        const box = document.getElementById('manual-box-rm-kegiatan');
+        if (box) box.style.display = 'none';
+      }
+
+      on('btnSaveManualRmKegiatan', 'click', addManualRmKegiatan);
+      on('manual-input-rm-kegiatan', 'keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addManualRmKegiatan();
+        }
+      });
+
+      on('btnSyncRemidi', 'click', () => {
+        if (!state.nilai.length) return showToast('Belum ada data pada Hasil Asesmen.');
+        state.remidi = state.nilai.map(n => {
+          const isPengayaan = (Number(n.sumatif) || 0) >= (Number(n.kktp) || 75);
+          return {
+            nis: n.nis,
+            nama: n.nama,
+            nilai: n.sumatif,
+            jenis: isPengayaan ? 'Pengayaan' : 'Remidi',
+            kegiatan: isPengayaan
+              ? 'Pemberian soal tantangan tingkat lanjut / menjadi tutor sebaya.'
+              : 'Pembelajaran ulang secara terbimbing pada materi yang belum dikuasai dan latihan soal.',
+            waktu: 'Minggu berikutnya'
+          };
+        });
+        persist();
+        renderAll();
+        showToast('Program Remidi & Pengayaan disinkronkan!');
+      });
+
+      on('btnSaveRemidi', 'click', () => {
+        const obj = {
+          nis: document.getElementById('rm_nis').value.trim(),
+          nama: document.getElementById('rm_nama').value.trim(),
+          nilai: Number(document.getElementById('rm_nilai').value) || 0,
+          jenis: document.getElementById('rm_jenis').value,
+          kegiatan: document.getElementById('rm_kegiatan').value.trim(),
+          waktu: document.getElementById('rm_waktu').value.trim()
+        };
+        if (!obj.nama) return showToast('Nama murid wajib diisi!');
+        if (editIdx.remidi !== undefined) state.remidi[editIdx.remidi] = obj;
+        else state.remidi.push(obj);
+        resetForm('remidi', ['rm_nis', 'rm_nama', 'rm_nilai', 'rm_kegiatan', 'rm_waktu'], 'btnSaveRemidi', 'btnCancelRemidi', '+ Simpan Program');
+        persist();
+        renderAll();
+        showToast('Program Remidi/Pengayaan tersimpan!');
+      });
+      on('btnCancelRemidi', 'click', () => resetForm('remidi', ['rm_nis', 'rm_nama', 'rm_nilai', 'rm_kegiatan', 'rm_waktu'], 'btnSaveRemidi', 'btnCancelRemidi', '+ Simpan Program'));
+
+      // 10. HASIL PELAKSANAAN REMIDI & PENGAYAAN
+      on('btnSyncHasilRemidi', 'click', () => {
+        if (!state.remidi || !state.remidi.length) return showToast('Belum ada data pada menu 9. Program Remidi & Pengayaan.');
+        const today = new Date().toISOString().split('T')[0];
+        state.hasilRemidi = state.remidi.map(r => {
+          const isPengayaan = r.jenis === 'Pengayaan';
+          return {
+            nis: r.nis || '',
+            nama: r.nama || '',
+            jenis: r.jenis || 'Remidi',
+            tanggal: today,
+            nilai_awal: Number(r.nilai) || 0,
+            nilai_akhir: isPengayaan ? Number(r.nilai) || 0 : Math.max(Number(r.nilai) || 0, 75),
+            kegiatan: r.kegiatan || '',
+            status: isPengayaan ? 'Tuntas Optimal (Pengayaan)' : 'Tuntas',
+            catatan: isPengayaan ? 'Mampu menyelesaikan tantangan pengayaan dengan baik.' : 'Menunjukkan peningkatan pemahaman setelah remidi.'
+          };
+        });
+        persist();
+        renderAll();
+        showToast('Hasil Pelaksanaan Remidi & Pengayaan disinkronkan!');
+      });
+
+      on('btnSaveHasilRemidi', 'click', () => {
+        const obj = {
+          nis: document.getElementById('hr_nis').value.trim(),
+          nama: document.getElementById('hr_nama').value.trim(),
+          jenis: document.getElementById('hr_jenis').value,
+          tanggal: document.getElementById('hr_tanggal').value,
+          nilai_awal: Number(document.getElementById('hr_nilai_awal').value) || 0,
+          nilai_akhir: Number(document.getElementById('hr_nilai_akhir').value) || 0,
+          kegiatan: document.getElementById('hr_kegiatan').value.trim(),
+          status: document.getElementById('hr_status').value,
+          catatan: document.getElementById('hr_catatan').value.trim()
+        };
+        if (!obj.nama) return showToast('Nama murid wajib diisi!');
+        state.hasilRemidi = state.hasilRemidi || [];
+        if (editIdx.hasilRemidi !== undefined) state.hasilRemidi[editIdx.hasilRemidi] = obj;
+        else state.hasilRemidi.push(obj);
+        resetForm('hasilRemidi', ['hr_nis', 'hr_nama', 'hr_tanggal', 'hr_nilai_awal', 'hr_nilai_akhir', 'hr_kegiatan', 'hr_catatan'], 'btnSaveHasilRemidi', 'btnCancelHasilRemidi', '+ Simpan Hasil Pelaksanaan');
+        persist();
+        renderAll();
+        showToast('Hasil pelaksanaan tersimpan!');
+      });
+      on('btnCancelHasilRemidi', 'click', () => resetForm('hasilRemidi', ['hr_nis', 'hr_nama', 'hr_tanggal', 'hr_nilai_awal', 'hr_nilai_akhir', 'hr_kegiatan', 'hr_catatan'], 'btnSaveHasilRemidi', 'btnCancelHasilRemidi', '+ Simpan Hasil Pelaksanaan'));
+
+      // 11. REFERENSI
+      on('btnSaveReferensi', 'click', () => {
+        let url = document.getElementById('ref_url').value.trim();
+        if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+        const obj = {
+          judul: document.getElementById('ref_judul').value.trim(),
+          kategori: document.getElementById('ref_kategori').value,
+          url: url,
+          keterangan: document.getElementById('ref_keterangan').value.trim()
+        };
+        if (!obj.judul || !obj.url) return showToast('Judul dan Tautan (URL) wajib diisi!');
+        state.referensi = state.referensi || [];
+        if (editIdx.referensi !== undefined) state.referensi[editIdx.referensi] = obj;
+        else state.referensi.push(obj);
+        resetForm('referensi', ['ref_judul', 'ref_url', 'ref_keterangan'], 'btnSaveReferensi', 'btnCancelReferensi', '+ Tambah Referensi');
+        persist();
+        renderAll();
+        showToast('Referensi berhasil disimpan!');
+      });
+      on('btnCancelReferensi', 'click', () => resetForm('referensi', ['ref_judul', 'ref_url', 'ref_keterangan'], 'btnSaveReferensi', 'btnCancelReferensi', '+ Tambah Referensi'));
+
+      // RENDER TABLES
+      function renderAnalisisTable() {
+        const tb = document.getElementById('tbody-analisis');
+        if (!tb) return;
+        tb.innerHTML = state.analisis.map((a, i) => `
+          <tr><td>${esc(a.cp_kode)}</td><td>${esc(a.materi)}</td><td><strong>${esc(a.tp_kode)}</strong></td><td>${esc(a.rumusan)}</td><td>${esc(a.dpl || (state.cpDpl && state.cpDpl[a.cp_kode]) || '')}</td>
+          <td class="text-center">${actionBtns('analisis', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="6" class="text-center">Belum ada data Analisis CP → TP.</td></tr>';
+      }
+
+      function renderAll() {
+        refreshCpDropdown();
+        refreshAtpTpDropdown();
+        refreshProtaTpDropdown();
+        refreshPromesTpDropdown();
+        refreshRppTpCheckboxes();
+        refreshAsesmenTpDropdown();
+        renderRppDesainChips();
+        renderAsesmenChips();
+        renderRemidiChips();
+        const setTb = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+        setTb('tbody-cp', state.cp.map((c, i) => `
+          <tr><td><strong>${esc(c.kode)}</strong></td><td>${esc(c.elemen)}</td><td>${esc(c.fase)}</td><td>${esc(c.deskripsi)}</td>
+          <td class="text-center">${actionBtns('cp', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="5" class="text-center">Belum ada data CP.</td></tr>');
+
+        renderAnalisisTable();
+
+        setTb('tbody-atp', state.atp.map((a, i) => `
+          <tr><td class="text-center">${a.urutan}</td><td><strong>${esc(a.tp_kode)}</strong></td><td>${esc(a.rumusan)}</td><td>${esc(a.indikator)}</td><td>${esc(a.semester)}</td><td class="text-center">${a.jp}</td>
+          <td class="text-center">${actionBtns('atp', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="7" class="text-center">Belum ada data ATP.</td></tr>');
+
+        setTb('tbody-prota', state.prota.map((p, i) => `
+          <tr><td>${esc(p.smt)}</td><td>${esc(p.unit)}</td><td>${esc(p.materi)}</td><td class="text-center">${p.jp}</td><td>${esc(p.ket)}</td>
+          <td class="text-center">${actionBtns('prota', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="6" class="text-center">Belum ada data Prota.</td></tr>');
+
+        setTb('tbody-promes', state.promes.map((p, i) => `
+          <tr><td>${esc(p.smt)}</td><td>${esc(p.bulan)}</td><td>${esc(p.minggu)}</td><td>${esc(p.materi)}</td><td class="text-center">${p.jp}</td>
+          <td class="text-center">${actionBtns('promes', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="6" class="text-center">Belum ada data Promes.</td></tr>');
+
+        setTb('tbody-rpp', state.rpp.map((r, i) => `
+          <tr><td><strong>${esc(r.judul)}</strong></td><td><span class="badge badge-amber">${esc(r.tp_kode || '-')}</span></td><td>${esc(r.pertemuan)}<br><small style="color:var(--muted)">DPL: ${esc(r.dpl || '-')}</small></td><td>${esc(r.pedagogis || '')}</td><td style="white-space:pre-line">${esc(r.tujuan)}</td>
+          <td class="text-center">${actionBtns('rpp', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="6" class="text-center">Belum ada data Perencanaan Pembelajaran Mendalam.</td></tr>');
+
+        setTb('tbody-asesmen', state.asesmen.map((a, i) => `
+          <tr><td><span class="badge badge-blue">${esc(a.jenis)}</span></td><td>${esc(a.bentuk)}</td><td>${esc(a.tp)}</td><td>${esc(a.soal)}</td><td>${esc(a.rubrik)}</td><td class="text-center">${a.skor}</td>
+          <td class="text-center">${actionBtns('asesmen', i)}</td></tr>`
+        ).join('') || '<tr><td colspan="7" class="text-center">Belum ada data Instrumen Asesmen.</td></tr>');
+
+        setTb('tbody-nilai', state.nilai.map((n, i) => {
+          const c = calcNilai(n);
+          const badge = c.tuntas ? `<span class="badge badge-green">${c.pred} • Tuntas</span>` : `<span class="badge badge-red">${c.pred} • Remedial</span>`;
+          return `<tr><td>${esc(n.nis)}</td><td><strong>${esc(n.nama)}</strong></td><td>${esc(n.formatif || '-')}</td><td class="text-center">${n.sumatif}</td><td class="text-center">${badge}</td><td>${esc(n.catatan)}</td>
+          <td class="text-center">${actionBtns('nilai', i)}</td></tr>`;
+        }).join('') || '<tr><td colspan="7" class="text-center">Belum ada data nilai.</td></tr>');
+
+        setTb('tbody-remidi', (state.remidi || []).map((r, i) => {
+          const badge = r.jenis === 'Pengayaan' ? `<span class="badge badge-green">Pengayaan</span>` : `<span class="badge badge-red">Remidi</span>`;
+          return `<tr><td>${esc(r.nis)}</td><td><strong>${esc(r.nama)}</strong></td><td class="text-center">${esc(r.nilai)}</td><td class="text-center">${badge}</td><td>${esc(r.kegiatan)}</td><td>${esc(r.waktu)}</td>
+          <td class="text-center">${actionBtns('remidi', i)}</td></tr>`;
+        }).join('') || '<tr><td colspan="7" class="text-center">Belum ada data program remidi/pengayaan. Klik "Sinkronkan dari Hasil Asesmen".</td></tr>');
+
+        setTb('tbody-hasil-remidi', (state.hasilRemidi || []).map((h, i) => {
+          const pBadge = h.jenis === 'Pengayaan' ? `<span class="badge badge-green">Pengayaan</span>` : `<span class="badge badge-red">Remidi</span>`;
+          const sBadge = String(h.status).includes('Perlu') ? `<span class="badge badge-amber">${esc(h.status)}</span>` : `<span class="badge badge-blue">${esc(h.status)}</span>`;
+          return `<tr><td>${esc(h.nis)}</td><td><strong>${esc(h.nama)}</strong></td><td class="text-center">${pBadge}</td><td>${esc(h.tanggal || '-')}</td><td class="text-center">${esc(h.nilai_awal)}</td><td class="text-center">${esc(h.nilai_akhir)}</td><td class="text-center">${sBadge}</td><td>${esc(h.catatan || '-')}</td>
+          <td class="text-center">${actionBtns('hasilRemidi', i)}</td></tr>`;
+        }).join('') || '<tr><td colspan="9" class="text-center">Belum ada data hasil pelaksanaan. Klik "Sinkronkan dari Program Remidi & Pengayaan".</td></tr>');
+
+        setTb('tbody-referensi', (state.referensi || []).map((r, i) => {
+          const safeUrl = esc(r.url || '#');
+          return `<tr>
+            <td><strong>${esc(r.judul)}</strong></td>
+            <td><span class="badge badge-blue">${esc(r.kategori)}</span></td>
+            <td><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; word-break:break-all;">${safeUrl} ↗</a></td>
+            <td>${esc(r.keterangan || '-')}</td>
+            <td class="text-center">${actionBtns('referensi', i)}</td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="5" class="text-center">Belum ada data referensi.</td></tr>');
+      }
+
+      // EXPORT & BACKUP
+      function getSelectedExportSections() {
+        return Array.from(document.querySelectorAll('.export-cb:checked')).map(cb => cb.value);
+      }
+
+      function buildExportHTML(selected) {
+        const picked = selected && selected.length ? selected : ['cp', 'analisis', 'atp', 'prota', 'promes', 'rpp', 'asesmen', 'nilai', 'remidi', 'hasil_remidi', 'referensi'];
+        const has = k => picked.includes(k);
+        let sections = '';
+
+        if (has('cp')) {
+          sections += `<h2>1. Capaian Pembelajaran (CP)</h2>
+          <table><thead><tr><th>Kode CP</th><th>Elemen</th><th>Fase</th><th>Deskripsi CP</th></tr></thead>
+          <tbody>${state.cp.map(c => `<tr><td>${esc(c.kode)}</td><td>${esc(c.elemen)}</td><td>${esc(c.fase)}</td><td>${esc(c.deskripsi)}</td></tr>`).join('') || '<tr><td colspan="4">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('analisis')) {
+          sections += `<h2>2. Analisis CP → TP</h2>
+          <table><thead><tr><th>Kode CP</th><th>Materi Esensial</th><th>Kode TP</th><th>Rumusan TP</th><th>Dimensi Profil Lulusan</th></tr></thead>
+          <tbody>${state.analisis.map(a => `<tr><td>${esc(a.cp_kode)}</td><td>${esc(a.materi)}</td><td>${esc(a.tp_kode)}</td><td>${esc(a.rumusan)}</td><td>${esc(a.dpl || (state.cpDpl && state.cpDpl[a.cp_kode]) || '')}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('atp')) {
+          sections += `<h2>3. Alur Tujuan Pembelajaran (ATP)</h2>
+          <table><thead><tr><th>Urutan</th><th>Kode TP</th><th>Rumusan TP</th><th>Topik / Indikator</th><th>Semester</th><th>JP</th></tr></thead>
+          <tbody>${state.atp.map(a => `<tr><td>${a.urutan}</td><td>${esc(a.tp_kode)}</td><td>${esc(a.rumusan)}</td><td>${esc(a.indikator)}</td><td>${esc(a.semester)}</td><td>${a.jp}</td></tr>`).join('') || '<tr><td colspan="6">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('prota')) {
+          sections += `<h2>4. Program Tahunan (Prota)</h2>
+          <table><thead><tr><th>Semester</th><th>Unit / Kode TP</th><th>TP / Materi</th><th>JP</th><th>Keterangan</th></tr></thead>
+          <tbody>${state.prota.map(p => `<tr><td>${esc(p.smt)}</td><td>${esc(p.unit)}</td><td>${esc(p.materi)}</td><td>${p.jp}</td><td>${esc(p.ket)}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('promes')) {
+          sections += `<h2>5. Program Semester (Promes)</h2>
+          <table><thead><tr><th>Semester</th><th>Bulan</th><th>Minggu</th><th>TP / Materi</th><th>JP</th></tr></thead>
+          <tbody>${state.promes.map(p => `<tr><td>${esc(p.smt)}</td><td>${esc(p.bulan)}</td><td>${esc(p.minggu)}</td><td>${esc(p.materi)}</td><td>${p.jp}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('rpp')) {
+          const rppRows = state.rpp.map(r => `
+            <div style="margin-bottom:16px; border:1px solid #cbd5e1; padding:12px;">
+              <h3>${esc(r.judul)} (${esc(r.tp_kode)})</h3>
+              <p><strong>Pertemuan:</strong> ${esc(r.pertemuan)} | <strong>DPL:</strong> ${esc(r.dpl)}</p>
+              <p><strong>Lintas Disiplin Ilmu:</strong> ${esc(r.lintas || '-')}</p>
+              <p><strong>Tujuan Pembelajaran:</strong><br>${formatPerSentence(r.tujuan)}</p>
+              <p><strong>Praktik Pedagogis:</strong> ${esc(r.pedagogis)}</p>
+              <p><strong>Kemitraan:</strong> ${esc(r.kemitraan)} | <strong>Lingkungan:</strong> ${esc(r.lingkungan)} | <strong>Digital:</strong> ${esc(r.digital)}</p>
+              <p><strong>1. Memahami:</strong><br>${formatPerSentence(r.memahami)}</p>
+              <p><strong>2. Mengaplikasi:</strong><br>${formatPerSentence(r.mengaplikasi)}</p>
+              <p><strong>3. Merefleksi:</strong><br>${formatPerSentence(r.merefleksi)}</p>
+              <p><strong>Asesmen:</strong><br>${formatPerSentence(r.asesmen)}</p>
+            </div>
+          `).join('');
+          sections += `<h2>6. Perencanaan Pembelajaran Mendalam</h2>${rppRows || '<p>Belum ada data Perencanaan Pembelajaran.</p>'}`;
+        }
+
+        if (has('asesmen')) {
+          sections += `<h2>7. Instrumen Asesmen</h2>
+          <table><thead><tr><th>Jenis</th><th>Teknik/Bentuk</th><th>Kode TP</th><th>Indikator / Soal</th><th>Rubrik / Kunci</th><th>Skor</th></tr></thead>
+          <tbody>${state.asesmen.map(a => `<tr><td>${esc(a.jenis)}</td><td>${esc(a.bentuk)}</td><td>${esc(a.tp)}</td><td>${esc(a.soal)}</td><td>${esc(a.rubrik)}</td><td>${a.skor}</td></tr>`).join('') || '<tr><td colspan="6">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('nilai')) {
+          sections += `<h2>8. Pengolahan Hasil Asesmen</h2>
+          <table><thead><tr><th>NIS</th><th>Nama</th><th>Deskripsi Formatif</th><th>Sumatif LM</th><th>Tindak Lanjut</th></tr></thead>
+          <tbody>${state.nilai.map(n => `<tr><td>${esc(n.nis)}</td><td>${esc(n.nama)}</td><td>${esc(n.formatif)}</td><td>${n.sumatif}</td><td>${esc(n.catatan)}</td></tr>`).join('') || '<tr><td colspan="5">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('remidi')) {
+          sections += `<h2>9. Program Remidi & Pengayaan</h2>
+          <table><thead><tr><th>NIS</th><th>Nama</th><th>Nilai</th><th>Program</th><th>Kegiatan</th><th>Waktu</th></tr></thead>
+          <tbody>${(state.remidi || []).map(r => `<tr><td>${esc(r.nis)}</td><td>${esc(r.nama)}</td><td>${r.nilai}</td><td>${esc(r.jenis)}</td><td>${esc(r.kegiatan)}</td><td>${esc(r.waktu)}</td></tr>`).join('') || '<tr><td colspan="6">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('hasil_remidi')) {
+          sections += `<h2>10. Hasil Pelaksanaan Remidi & Pengayaan</h2>
+          <table><thead><tr><th>NIS</th><th>Nama</th><th>Program</th><th>Tanggal</th><th>Nilai Awal</th><th>Nilai Hasil</th><th>Status</th><th>Catatan</th></tr></thead>
+          <tbody>${(state.hasilRemidi || []).map(h => `<tr><td>${esc(h.nis)}</td><td>${esc(h.nama)}</td><td>${esc(h.jenis)}</td><td>${esc(h.tanggal)}</td><td>${h.nilai_awal}</td><td>${h.nilai_akhir}</td><td>${esc(h.status)}</td><td>${esc(h.catatan)}</td></tr>`).join('') || '<tr><td colspan="8">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        if (has('referensi')) {
+          sections += `<h2>11. Referensi Pendidikan & Regulasi</h2>
+          <table><thead><tr><th>Judul / Nama</th><th>Kategori</th><th>Tautan</th><th>Keterangan</th></tr></thead>
+          <tbody>${(state.referensi || []).map(r => `<tr><td>${esc(r.judul)}</td><td>${esc(r.kategori)}</td><td><a href="${esc(r.url)}">${esc(r.url)}</a></td><td>${esc(r.keterangan)}</td></tr>`).join('') || '<tr><td colspan="4">Belum ada data.</td></tr>'}</tbody></table>`;
+        }
+
+        return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Laporan Perangkat Ajar</title>
+          <style>body{font-family:Arial,sans-serif;padding:20px;line-height:1.6;} table{width:100%;border-collapse:collapse;margin-bottom:16px;} th,td{border:1px solid #94a3b8;padding:6px;text-align:left;vertical-align:top;} h2{margin-top:20px;color:#1e3a8a;}</style>
+          </head><body>
+          <h1>Laporan Perangkat Ajar Guru — Kurikulum Merdeka</h1>
+          ${sections}
+          </body></html>`;
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      on('btnOpenExport', 'click', () => document.getElementById('exportModal').classList.add('open'));
+      on('btnCloseExport', 'click', () => document.getElementById('exportModal').classList.remove('open'));
+      on('btnExportSelectAll', 'click', () => document.querySelectorAll('.export-cb').forEach(cb => cb.checked = true));
+      on('btnExportClearAll', 'click', () => document.querySelectorAll('.export-cb').forEach(cb => cb.checked = false));
+
+      on('btnPrintPDF', 'click', () => {
+        const sel = getSelectedExportSections();
+        if (!sel.length) return showToast('Pilih minimal 1 perangkat ajar untuk dicetak!');
+        const w = window.open('', '_blank');
+        w.document.write(buildExportHTML(sel));
+        w.document.close();
+        w.print();
+      });
+      on('btnExportDOC', 'click', () => {
+        const sel = getSelectedExportSections();
+        if (!sel.length) return showToast('Pilih minimal 1 perangkat ajar untuk diunduh!');
+        downloadFile('Perangkat-Ajar.doc', buildExportHTML(sel), 'application/msword');
+      });
+      on('btnExportHTML', 'click', () => {
+        const sel = getSelectedExportSections();
+        if (!sel.length) return showToast('Pilih minimal 1 perangkat ajar untuk diunduh!');
+        downloadFile('Perangkat-Ajar.html', buildExportHTML(sel), 'text/html');
+      });
+
+      on('btnBackup', 'click', () => downloadFile('backup-perangkat-ajar.json', JSON.stringify(state, null, 2), 'application/json'));
+      on('inputRestore', 'change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = Object.assign({}, defaultState, JSON.parse(reader.result));
+            persist();
+            renderAll();
+            showToast('Backup JSON berhasil diimpor!');
+          } catch (err) {
+            showToast('File JSON tidak valid.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderAll();
+      updateAutoTindakLanjut();
+    })();
+  </script>
+</body>
+</html>
